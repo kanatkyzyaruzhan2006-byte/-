@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aruzhan Flowers – Premium Flower Boutique</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Poppins', sans-serif;
+            background:#fff7fb;
+            color:#444;
+            overflow-x:hidden;
+        }
+
+        /* HEADER */
+        header{
+            position:fixed;
+            top:0; width:100%;
+            padding:20px 60px;
+            display:flex; justify-content:space-between; align-items:center;
+            z-index:1000;
+            background:rgba(255,255,255,0.85);
+            backdrop-filter:blur(10px);
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h2{
+            font-family:'Playfair Display';
+            color:#e14fa3;
+            font-size:32px;
+            letter-spacing:1px;
+            cursor:pointer;
+        }
+
+        nav a{
+            margin-left:25px;
+            text-decoration:none;
+            font-weight:500;
+            color:#444;
+            transition:.3s;
+            font-size:17px;
+            position:relative;
+        }
+
+        nav a::after{
+            content:'';
+            position:absolute;
+            width:0%;
+            height:2px;
+            bottom:-4px;
+            left:0;
+            background:#e14fa3;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        nav a:hover{
+            color:#e14fa3;
+        }
+
+        /* HERO */
+        .hero{
+            height:100vh;
+            background:url('https://static.insales-cdn.com/r/mB16r0rrp6M/rs:fit:500:0:1/q:100/plain/images/products/1/4189/859000925/DSCF3791__1_.jpg@jpg') center/cover no-repeat;
+            display:flex; justify-content:center; align-items:center;
+            text-align:center;
+            padding:0 20px;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .hero h1{
+            font-family:'Playfair Display';
+            font-size:70px;
+            color:white;
+            text-shadow:0 4px 40px rgba(0,0,0,0.6);
+            animation:slideDown 1.8s ease;
+        }
+
+        .hero p{
+            color:white;
+            font-size:22px;
+            margin-top:15px;
+            animation:fadeIn 2.5s ease;
+        }
+
+        /* Flower petals animation with real flowers */
+        .petal{
+            position:absolute;
+            width:40px; height:40px;
+            background-size:cover;
+            animation:fall linear infinite;
+            pointer-events:none;
+        }
+
+        @keyframes fall{
+            0% {transform: translateY(-50px) rotate(0deg); opacity:1;}
+            100% {transform: translateY(110vh) rotate(360deg); opacity:0;}
+        }
+
+        /* SECTION TITLE */
+        .section{
+            padding:100px 60px;
+            text-align:center;
+            position:relative;
+        }
+
+        .section h2{
+            font-family:'Playfair Display';
+            font-size:48px;
+            color:#e14fa3;
+            margin-bottom:30px;
+            position:relative;
+        }
+
+        /* PRODUCTS */
+        .products{
+            display:flex; justify-content:center; flex-wrap:wrap; gap:40px;
+        }
+
+        .product-card{
+            width:320px;
+            background:white;
+            border-radius:16px;
+            overflow:hidden;
+            box-shadow:0 6px 18px rgba(0,0,0,0.15);
+            transition:.4s;
+            animation:fadeUp .8s ease forwards;
+            cursor:pointer;
+        }
+
+        .product-card:hover{
+            transform:translateY(-12px) scale(1.05);
+            box-shadow:0 12px 28px rgba(0,0,0,0.25);
+        }
+
+        .product-card img{
+            width:100%; height:280px; object-fit:cover;
+            transition:transform .5s;
+        }
+
+        .product-card:hover img{
+            transform:scale(1.1);
+        }
+
+        .product-card h3{
+            margin:18px 0 8px 0;
+            font-size:22px;
+            color:#e14fa3;
+        }
+
+        .product-card p{
+            margin-bottom:20px;
+            color:#777;
+            font-size:18px;
+            font-weight:500;
+        }
+
+        /* PARALLAX */
+        .parallax{
+            height:400px;
+            background:url('https://www.roza4u.ru/image/catalog/101_akcia/IMG_0948.JPG') center/cover fixed;
+            margin:50px 0;
+            border-radius:14px;
+        }
+
+        /* ABOUT */
+        #about p{
+            max-width:750px; margin:auto; font-size:20px; color:#555; line-height:1.7;
+        }
+
+        /* CONTACT */
+        .contact{
+            background:#ffe6f2;
+            padding:80px 20px;
+        }
+
+        .contact p{
+            font-size:20px;
+            margin:10px 0;
+        }
+
+        .contact a{
+            color:#e14fa3;
+            font-weight:bold;
+            text-decoration:none;
+            font-size:22px;
+        }
+
+        footer{
+            text-align:center;
+            padding:25px;
+            color:#777;
+            background:#fff0f5;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn{
+            from{opacity:0;} to{opacity:1;}
+        }
+        @keyframes slideDown{
+            from{opacity:0; transform:translateY(-50px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+        @keyframes fadeUp{
+            from{opacity:0; transform:translateY(50px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>Aruzhan Flowers</h2>
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#products">Гүлдер</a>
+        <a href="#about">Біз туралы</a>
+        <a href="#contact">Байланыс</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <h1>Premium Flowers for Special Moments</h1>
+        <p>Керемет хош иісті, ең әдемі гүл шоқтары. Сезімді гүл арқылы жеткіз.</p>
+    </div>
+</section>
+
+<!-- Petals Animation with Flower Images -->
+<script>
+    const flowerImages = [
+        'https://cbx-prod.b-cdn.net/COLOURBOX19557284.jpg',
+        'https://asset.bloomnation.com/v1741409486/vendor/7823/catalog/product/2/0/20220523021405_file_628b96adeecb1_628b979c82744.jpg',
+        'https://asset.bloomnation.com/v1747544210/vendor/6596/catalog/product/2/0/20220901031239_file_631023273f86f_631023f4d1202.jpeg',
+        'https://flairflowerbar.com/cdn/shop/files/Ramo_Style_Signature_Rose_Bouquet_Flair_Flower_Bar.jpg?v=1756938176&width=1445',
+        'https://assets.eflorist.com/site/EF-1540/assets/products/PZM_/sku6700799.jpg?1643935331895=&impolicy=hero&impolicy=hero',
+        'https://burst.shopifycdn.com/photos/close-up-of-a-colorful-flower-bouquet-in-vibrant-yellow.jpg?exif=0&iptc=0',
+        'https://miamiflowerstore.com/cdn/shop/files/1_b6d5e369-a13c-4bb1-9a6b-efce4fe65314.webp?v=1718128942',
+        'https://miamiflowerstore.com/cdn/shop/files/1_8e4505e3-861c-43b7-8f38-24f78f3a0982.webp?v=1717986748'
+    ];
+
+    for(let i=0;i<30;i++){
+        let petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random()*100 + 'vw';
+        petal.style.backgroundImage = url(${flowerImages[Math.floor(Math.random()*flowerImages.length)]});
+        petal.style.animationDuration = (5 + Math.random()*5) + 's';
+        petal.style.animationDelay = Math.random()*5 + 's';
+        document.querySelector('.hero').appendChild(petal);
+    }
+</script>
+
+<!-- PARALLAX -->
+<div class="parallax"></div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+    <h2>Біздің гүл топтамалары</h2>
+    <div class="products">
+
+        <div class="product-card">
+            <img src="https://bloomflowers.pl/wp-content/uploads/2023/02/img_9952.jpg" alt="Roses Premium">
+            <h3>Roses Premium</h3>
+            <p>24 000₸</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe1uhVK8b8ljA-oSJ4mSnF2QeZVtkyNSRjMp4aWZH7mvVUzfTMRD92vcJeYK_PscderCg" alt="Peony Deluxe">
+            <h3>Peony Deluxe</h3>
+            <p>28 000₸</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJW4SBbCx453jOa7gNpsn0SujQV9SF2EFexA" alt="Tulip Mix">
+            <h3>Tulip Mix</h3>
+            <p>17 000₸</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjgZrcvKERIcdTJwCb9GymlFJKB2aOCmXSlA" alt="Wedding Bouquet">
+            <h3>Wedding Bouquet</h3>
+            <p>35 000₸</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="section" id="about" style="overflow:hidden;">
+    <h2 class="about-title">Біз туралы</h2>
+
+    <div class="about-box">
+        <p>
+            <b>Aruzhan Flowers</b> — премиум санаттағы ерекше гүл шоқтарын дайындайтын
+            заманауи флористикалық студия.  
+            Біз үшін әр клиенттің эмоциясы маңызды, сондықтан әр композиция — сүйіспеншілікпен,
+            талғаммен және жоғары шеберлікпен жасалады.
+        </p>
+
+
+        <p>
+            Жылдам жеткізу, премиум қызмет көрсету және сұлулыққа деген махаббат —
+            бізді таңдаудың басты себептері.
+        </p>
+
+        <a class="order-btn" href="https://call.whatsapp.com/voice/rLGMCiaZAs2iXKLOmL1gea" target="_blank">
+            🌸 Тапсырыс беру — WhatsApp: 8 707 667 06 09
+        </a>
+    </div>
+</section>
+
+<style>
+    .about-box{
+        max-width:900px;
+        margin:auto;
+        font-size:20px;
+        color:#555;
+        line-height:1.7;
+        padding:20px 30px;
+        background:white;
+        border-radius:20px;
+        box-shadow:0 10px 28px rgba(0,0,0,0.12);
+        opacity:0;
+        transform:translateY(40px);
+        animation:aboutFade 1.2s ease forwards;
+        animation-delay:0.3s;
+    }
+
+    .about-title{
+        opacity:0;
+        animation:fadeDown 1s ease forwards;
+    }
+
+    .order-btn{
+        display:inline-block;
+        margin-top:25px;
+        padding:14px 28px;
+        background:#e14fa3;
+        color:white;
+        font-size:20px;
+        font-weight:600;
+        border-radius:30px;
+        text-decoration:none;
+        box-shadow:0 6px 18px rgba(225,79,163,0.4);
+        transition:.3s;
+    }
+    .order-btn:hover{
+        background:#c93d90;
+        box-shadow:0 10px 26px rgba(225,79,163,0.55);
+        transform:translateY(-4px);
+    }
+
+    @keyframes aboutFade{
+        from{opacity:0; transform:translateY(40px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    @keyframes fadeDown{
+        from{opacity:0; transform:translateY(-30px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+</style>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Байланыс</h2>
+    <p>📍 Алматы қаласы, Абая 125</p>
+    <p>📱 <a href="tel:+77071234567">+7 707 123 45 67</a></p>
+    <p>📸 Instagram: <a href="#">@aruzhan_flowers</a></p>
+</section>
+
+<footer>
+    © 2025 Aruzhan Flowers. Барлық құқықтар қорғалған.
+</footer>
+
+</body>
+</html>
